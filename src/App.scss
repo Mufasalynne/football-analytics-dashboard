@@ -1,17 +1,33 @@
-.app {
+// Carbon's UIShell Header is 3rem (48px) tall — offset page content below it
+.app-content {
+  padding-top: 1rem !important;
+}
+
+.app-page {
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem;
+
+  &--formation {
+    display:        flex;
+    flex-direction: column;
+    align-items:    center;
+    gap:            1.5rem;
+  }
+
+  &__heading {
+    font-size:   1.5rem;
+    font-weight: 600;
+    margin:      0;
+    align-self:  flex-start;
+  }
 }
 
-.app-header {
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid #e0e0e0;
-  margin-bottom: 2rem;
-
-  h1 {
-    font-size: 2rem;
-    font-weight: 600;
-    margin: 0;
-  }
+.app-formation-board {
+  margin-top: 0.5rem;
+  // allow horizontal scroll on narrow viewports
+  overflow-x: auto;
+  width:      100%;
+  display:    flex;
+  justify-content: center;
 }
