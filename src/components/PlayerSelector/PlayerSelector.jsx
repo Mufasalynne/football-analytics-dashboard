@@ -1,12 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Select, SelectItem } from '@carbon/react';
 import './PlayerSelector.scss';
 
-function PlayerSelector({ players }) {
-  const [selectedName, setSelectedName] = useState('');
-
+function PlayerSelector({ players, onSelect }) {
   function handleChange(e) {
-    setSelectedName(e.target.value);
+    onSelect(e.target.value);
   }
 
   return (
@@ -26,12 +24,6 @@ function PlayerSelector({ players }) {
           />
         ))}
       </Select>
-
-      {selectedName && (
-        <p className="player-selector__confirmation">
-          Selected: <strong>{selectedName}</strong>
-        </p>
-      )}
     </div>
   );
 }
